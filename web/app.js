@@ -520,6 +520,19 @@ exprEl.addEventListener("click", updateCaret);
 exprEl.addEventListener("keyup", updateCaret);
 exprEl.addEventListener("select", updateCaret);
 
+function updateUrl() {
+  try {
+    const params = new URLSearchParams();
+    if (exprEl.value.trim() !== "") params.set("expr", exprEl.value);
+    params.set("mode", state.mode);
+    const query = params.toString();
+    const url = query ? `${window.location.pathname}?${query}` : window.location.pathname;
+    window.history.replaceState(null, "", url);
+  } catch {
+    // Ignore environments without history support.
+  }
+}
+
 function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
@@ -562,12 +575,30 @@ function persistState() {
   } catch {
     // Ignore quota or privacy-mode storage errors.
   }
+  updateUrl();
 }
 
 loadState();
+
+// A shared link can carry an expression and angle mode; it takes precedence
+// over the locally restored draft.
+const urlParams = new URLSearchParams(window.location.search);
+const urlMode = urlParams.get("mode");
+if (urlMode === "deg" || urlMode === "rad") state.mode = urlMode;
+const urlExpression = urlParams.get("expr");
+if (typeof urlExpression === "string") {
+  exprEl.value = urlExpression.slice(0, 500);
+  caret = exprEl.value.length;
+  state.justEvaluated = false;
+}
+
 buildPad();
 setMode(state.mode);
 updateIndicators();
 renderHistory();
 restoring = false;
 window.addEventListener("beforeunload", persistState);
+
+if (typeof urlExpression === "string" && urlExpression.trim() !== "") {
+  void calculate();
+}
