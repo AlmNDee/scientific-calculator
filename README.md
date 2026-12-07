@@ -1,11 +1,19 @@
 # Scientific Calculator
 
-A Casio-inspired scientific calculator with a 3D-styled web interface, a Python
-expression engine, and a command-line mode.
+A browser-based scientific calculator inspired by Casio's fx-991ES layout, with a
+3D-styled body, a Python expression engine, and a command-line mode. It runs
+locally against a Python API and is deployed to Cloudflare Workers, so the same
+UI works in both environments.
 
 **Live demo:** <https://scientific-calculator-xzj703-preview.freebuff.site>
 
-![Scientific calculator running in the browser](artifacts/deployed-calculator.png)
+## Screenshots
+
+![Calculator running in the browser](artifacts/deployed-calculator.png)
+*Live deployment: expression entry, degree/radian mode, history, and Ans chaining.*
+
+![3D-styled calculator body](artifacts/calculator-3d.png)
+*Tapered silhouette, layered depth, beveled keys, inset LCD and solar panel.*
 
 ## Features
 
