@@ -5,7 +5,7 @@ A browser-based scientific calculator inspired by Casio's fx-991ES layout, with 
 locally against a Python API and is deployed to Cloudflare Workers, so the same
 UI works in both environments.
 
-**Live demo:** <https://scientific-calculator-xzj703-preview.freebuff.site>
+**Live demo:** <https://scientific-calculator-xzj703.freebuff.site>
 
 ## Screenshots
 
