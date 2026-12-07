@@ -39,7 +39,7 @@ UI works in both environments.
 | Local API | Python 3 standard library (`http.server`) |
 | Expression engine | Python `ast` + a small recursive evaluator |
 | Hosted API | Cloudflare Worker + a JavaScript port of the evaluator |
-| Tests | Python `unittest` (56 tests) |
+| Tests | Python `unittest` (57 tests) |
 | Hosting | Freebuff Sites (Workers + static assets) |
 
 ## Project structure
@@ -85,9 +85,10 @@ python3 -m unittest discover -s tests -t . -v
 ```
 
 The suite covers the evaluator (arithmetic, angle modes including concurrent
-per-request modes, errors, unsafe syntax, formatting) and the HTTP API against
-a real server instance (static routes, validation, status codes, and JSON
-responses).
+per-request modes, errors, unsafe syntax, formatting), the HTTP API against a
+real server instance (static routes, validation, status codes, and JSON
+responses), and a cross-engine conformance suite that evaluates the same
+expressions in `calculator.py` and `worker.js` and fails on any difference.
 
 ## Deployment
 

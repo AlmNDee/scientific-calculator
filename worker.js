@@ -109,6 +109,10 @@ function makeFunctions(mode) {
       if (x <= 0) throw domainError();
       return Math.log2(x);
     },
+    log2: (x) => {
+      if (x <= 0) throw domainError();
+      return Math.log2(x);
+    },
     exp: (x) => finite(Math.exp(x)),
     abs: (x) => Math.abs(x),
     fact: factorial,
@@ -138,7 +142,7 @@ function tokenize(text) {
       continue;
     }
     if (/[A-Za-z]/.test(char)) {
-      const match = /^[A-Za-z]+/.exec(text.slice(index));
+      const match = /^[A-Za-z][A-Za-z0-9]*/.exec(text.slice(index));
       tokens.push({ type: "name", value: match[0].toLowerCase() });
       index += match[0].length;
       continue;
