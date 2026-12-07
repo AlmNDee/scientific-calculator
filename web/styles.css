@@ -710,6 +710,168 @@ kbd {
   }
 }
 
+/* --------------------------------------------------------------- mobile */
+@media (max-width: 480px) {
+  body {
+    padding: max(12px, env(safe-area-inset-top)) 8px max(12px, env(safe-area-inset-bottom));
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .page {
+    width: 100%;
+  }
+
+  .device-shell {
+    transform: perspective(1200px) rotateX(2deg) rotateY(-2deg);
+  }
+
+  .device-shell::before {
+    transform: translate(7px, 7px);
+  }
+
+  .device-shell::after {
+    transform: translate(3px, 3px);
+  }
+
+  .device {
+    padding: 14px 12px 12px;
+  }
+
+  .brand {
+    padding: 2px 4px 8px;
+  }
+
+  .solar {
+    width: 72px;
+    height: 26px;
+  }
+
+  .lcd__status {
+    font-size: 0.48rem;
+    min-height: 10px;
+  }
+
+  .lcd__expr {
+    font-size: clamp(1.05rem, 5vw, 1.3rem);
+  }
+
+  .lcd__result {
+    font-size: clamp(1.2rem, 6vw, 1.5rem);
+    max-width: 72%;
+  }
+
+  .lcd__error {
+    font-size: 0.58rem;
+  }
+
+  .top {
+    gap: 4px;
+    padding: 8px 0 2px;
+  }
+
+  .top__cap {
+    font-size: 0.4rem;
+  }
+
+  .round {
+    width: 26px;
+    height: 26px;
+  }
+
+  .round--sm {
+    width: 22px;
+    height: 22px;
+  }
+
+  .dpad {
+    width: 64px;
+    height: 64px;
+  }
+
+  .dpad__btn {
+    font-size: 0.5rem;
+  }
+
+  .pad {
+    column-gap: 4px;
+    row-gap: 14px;
+    margin: 16px 0 8px;
+  }
+
+  .key {
+    min-height: 30px;
+    font-size: 0.7rem;
+  }
+
+  .key--num {
+    min-height: 36px;
+    font-size: 0.95rem;
+  }
+
+  .key__cap {
+    font-size: 0.38rem;
+    top: -9px;
+  }
+
+  .device__hint {
+    font-size: 0.5rem;
+    padding: 8px 4px 0;
+  }
+
+  .history {
+    margin-top: 12px;
+    padding: 10px 10px;
+  }
+
+  .history__list {
+    max-height: 120px;
+  }
+}
+
+@media (max-width: 360px) {
+  body {
+    padding: 10px 6px;
+  }
+
+  .device {
+    padding: 12px 8px 10px;
+  }
+
+  .round {
+    width: 24px;
+    height: 24px;
+  }
+
+  .dpad {
+    width: 58px;
+    height: 58px;
+  }
+
+  .key {
+    min-height: 28px;
+    font-size: 0.62rem;
+  }
+
+  .key--num {
+    min-height: 34px;
+    font-size: 0.88rem;
+  }
+
+  .lcd__expr {
+    font-size: clamp(1rem, 4.8vw, 1.2rem);
+  }
+
+  .lcd__result {
+    font-size: clamp(1.1rem, 5.5vw, 1.35rem);
+  }
+}
+
+@media (hover: none) {
+  .device-shell:hover {
+    transform: perspective(1200px) rotateX(2deg) rotateY(-2deg);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
