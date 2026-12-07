@@ -102,6 +102,8 @@ const historyEmptyEl = document.getElementById("history-empty");
 const clearHistoryEl = document.getElementById("clear-history");
 
 let caret = 0;
+let restoring = true;
+const STORAGE_KEY = "scientific-calculator:v1";
 
 function clampCaret() {
   caret = Math.max(0, Math.min(caret, exprEl.value.length));
@@ -186,6 +188,7 @@ function insert(text) {
   exprEl.value = exprEl.value.slice(0, caret) + text + exprEl.value.slice(caret);
   setSelection(caret + text.length);
   clearError();
+  persistState();
 }
 
 // After "=", an operator chains onto the result, anything else starts fresh.
@@ -208,6 +211,7 @@ function backspace() {
   exprEl.value = exprEl.value.slice(0, caret - 1) + exprEl.value.slice(caret);
   setSelection(caret - 1);
   clearError();
+  persistState();
 }
 
 function clearAll() {
@@ -215,6 +219,7 @@ function clearAll() {
   exprEl.value = "";
   setSelection(0);
   clearError();
+  persistState();
 }
 
 function updateIndicators() {
@@ -231,6 +236,7 @@ function setMode(mode) {
   state.mode = mode;
   indMode.textContent = mode.toUpperCase();
   indMode.classList.add("is-on");
+  persistState();
 }
 
 function dispatch(action) {
@@ -302,6 +308,7 @@ async function calculate() {
   } finally {
     state.busy = false;
     equalsButton?.removeAttribute("aria-busy");
+    persistState();
   }
 }
 
@@ -309,6 +316,7 @@ function addHistory(expression, result) {
   state.history.unshift({ expression, result });
   state.history = state.history.slice(0, MAX_HISTORY);
   renderHistory();
+  persistState();
 }
 
 function renderHistory() {
@@ -417,6 +425,7 @@ onEl.addEventListener("click", () => {
   setMode("deg");
   clearAll();
   updateIndicators();
+  persistState();
 });
 
 for (const button of document.querySelectorAll("[data-dir]")) {
@@ -432,6 +441,7 @@ for (const button of document.querySelectorAll("[data-dir]")) {
 clearHistoryEl.addEventListener("click", () => {
   state.history = [];
   renderHistory();
+  persistState();
 });
 
 exprEl.addEventListener("keydown", (event) => {
@@ -504,12 +514,60 @@ exprEl.addEventListener("input", () => {
   state.justEvaluated = false;
   sanitizeInput();
   updateCaret();
+  persistState();
 });
 exprEl.addEventListener("click", updateCaret);
 exprEl.addEventListener("keyup", updateCaret);
 exprEl.addEventListener("select", updateCaret);
 
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    const saved = JSON.parse(raw);
+    if (!saved || typeof saved !== "object") return;
+
+    if (Array.isArray(saved.history)) {
+      state.history = saved.history
+        .filter((item) => item && typeof item.expression === "string" && typeof item.result === "string")
+        .slice(0, MAX_HISTORY);
+    }
+    if (typeof saved.ans === "number" && Number.isFinite(saved.ans)) state.ans = saved.ans;
+    if (saved.mode === "deg" || saved.mode === "rad") state.mode = saved.mode;
+    if (typeof saved.expression === "string") {
+      exprEl.value = saved.expression.slice(0, 500);
+      caret = exprEl.value.length;
+    }
+    if (typeof saved.result === "string") resultEl.textContent = saved.result.slice(0, 2000) || "0";
+    state.justEvaluated = saved.justEvaluated === true;
+  } catch {
+    // Ignore corrupt or unavailable storage.
+  }
+}
+
+function persistState() {
+  if (restoring) return;
+  try {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({
+        history: state.history.slice(0, MAX_HISTORY),
+        ans: Number.isFinite(state.ans) ? state.ans : 0,
+        mode: state.mode,
+        expression: exprEl.value,
+        result: resultEl.textContent,
+        justEvaluated: state.justEvaluated,
+      }),
+    );
+  } catch {
+    // Ignore quota or privacy-mode storage errors.
+  }
+}
+
+loadState();
 buildPad();
 setMode(state.mode);
 updateIndicators();
 renderHistory();
+restoring = false;
+window.addEventListener("beforeunload", persistState);
