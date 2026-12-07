@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+
+# Wrangler / Cloudflare local state
+.wrangler/
+.dev.vars
+
+# Environment and editor files
+.env
+.env.*
+.DS_Store
+.idea/
+.vscode/

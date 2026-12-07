@@ -1,0 +1,10 @@
+name = "scientific-calculator"
+main = "worker.js"
+compatibility_date = "2026-12-07"
+
+# Local development only. Production deployment goes through Freebuff Sites
+# using deploy.json; this file exists so `wrangler dev` can serve the same
+# Worker plus the web/ assets.
+[assets]
+directory = "./web"
+binding = "ASSETS"
